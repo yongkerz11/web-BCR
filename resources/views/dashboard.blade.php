@@ -1,50 +1,23 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
+        <h1 class="text-lg font-semibold text-gray-900">Dashboard</h1>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <!-- Welcome Card -->
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    <h3 class="text-lg font-semibold mb-2">
-                        Selamat datang, {{ Auth::user()->name }}!
-                    </h3>
-                    <p class="text-gray-600">
-                        Role kamu: <span class="font-medium">{{ Auth::user()->role->label() }}</span>
-                    </p>
-                </div>
-            </div>
+    {{-- Welcome --}}
+    <div class="rounded-lg border border-gray-200 bg-white p-5">
+        <p class="text-gray-900 font-medium">Selamat datang, {{ Auth::user()->name }}.</p>
+        <p class="mt-1 text-sm text-gray-500">
+            Kamu login sebagai <span class="font-medium text-gray-700">{{ Auth::user()->role->label() }}</span>.
+        </p>
+    </div>
 
-            <!-- Placeholder Cards -->
-            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm font-medium text-gray-500">Total Shipments</div>
-                    <div class="mt-1 text-2xl font-semibold text-gray-400">—</div>
-                    <div class="mt-1 text-xs text-gray-400">Coming soon</div>
-                </div>
-
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm font-medium text-gray-500">In Transit</div>
-                    <div class="mt-1 text-2xl font-semibold text-gray-400">—</div>
-                    <div class="mt-1 text-xs text-gray-400">Coming soon</div>
-                </div>
-
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm font-medium text-gray-500">Delivered</div>
-                    <div class="mt-1 text-2xl font-semibold text-gray-400">—</div>
-                    <div class="mt-1 text-xs text-gray-400">Coming soon</div>
-                </div>
-
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm font-medium text-gray-500">Returned</div>
-                    <div class="mt-1 text-2xl font-semibold text-gray-400">—</div>
-                    <div class="mt-1 text-xs text-gray-400">Coming soon</div>
-                </div>
-            </div>
+    {{-- Placeholder stats --}}
+    <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        @foreach(['Total Shipments', 'In Transit', 'Delivered', 'Returned'] as $label)
+        <div class="rounded-lg border border-gray-200 bg-white p-4">
+            <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ $label }}</p>
+            <p class="mt-2 text-2xl font-semibold text-gray-300">—</p>
         </div>
+        @endforeach
     </div>
 </x-app-layout>
